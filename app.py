@@ -21,14 +21,16 @@ from flask import (
     url_for,
 )
 from werkzeug.exceptions import RequestEntityTooLarge
+from werkzeug.middleware.proxy_fix import ProxyFix
 from werkzeug.utils import secure_filename
 
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
 BASE_DIR = Path(__file__).resolve().parent
-DATABASE_PATH = BASE_DIR / "sharelly.db"
-UPLOAD_FOLDER = BASE_DIR / "uploads"
+DATA_DIR = Path(os.environ.get("DATA_DIR", str(BASE_DIR))).resolve()
+DATABASE_PATH = Path(os.environ.get("DATABASE_PATH", str(DATA_DIR / "sharelly.db"))).resolve()
+UPLOAD_FOLDER = Path(os.environ.get("UPLOAD_FOLDER", str(DATA_DIR / "uploads"))).resolve()
 
 MAX_FILE_SIZE_MB = 20
 MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024
@@ -46,6 +48,9 @@ ALLOWED_EXTENSIONS = IMAGE_EXTENSIONS | {"pdf"} | DOC_EXTENSIONS
 UPLOAD_FOLDER.mkdir(parents=True, exist_ok=True)
 
 app = Flask(__name__)
+# Trust reverse-proxy headers (X-Forwarded-Proto/Host) on platforms like Render/Railway
+# so generated QR join URLs use https:// in production.
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_prefix=1)
 app.config["MAX_CONTENT_LENGTH"] = MAX_FILE_SIZE_BYTES
 app.config["UPLOAD_FOLDER"] = str(UPLOAD_FOLDER)
 app.config["DATABASE"] = str(DATABASE_PATH)
