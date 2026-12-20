@@ -4,12 +4,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sharelly — Instant QR File & Text Sharing</title>
+  <title>ShareTemp — Instant QR File & Text Sharing</title>
 
   <!-- Prevent theme flash -->
   <script>
     (function () {
-      const saved = localStorage.getItem("sharelly-theme");
+      const saved = localStorage.getItem("shareTemp-theme");
       const preferred =
         saved === "light" || saved === "dark"
           ? saved
@@ -128,7 +128,7 @@
     </main>
 
     <footer class="text-center pb-3 small" style="color: var(--sh-text-muted);">
-      Sharelly · Temporary rooms vanish when deleted or after 24 hours.
+      ShareTemp · Temporary rooms vanish when deleted or after 24 hours.
     </footer>
   </div>
 
@@ -145,7 +145,7 @@
         <div class="modal-body pt-1">
           <div id="qr-reader" class="qr-reader-shell mb-3"></div>
           <div id="scannerStatus" class="small text-center mb-3" style="color: var(--sh-text-muted);">
-            Point your camera at a Sharelly room QR code.
+            Point your camera at a ShareTemp room QR code.
           </div>
           <div id="scannerError" class="alert alert-warning small d-none mb-3 rounded-3" role="alert"></div>
 

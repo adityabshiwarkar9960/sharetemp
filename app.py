@@ -29,7 +29,7 @@ from werkzeug.utils import secure_filename
 # ---------------------------------------------------------------------------
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = Path(os.environ.get("DATA_DIR", str(BASE_DIR))).resolve()
-DATABASE_PATH = Path(os.environ.get("DATABASE_PATH", str(DATA_DIR / "sharelly.db"))).resolve()
+DATABASE_PATH = Path(os.environ.get("DATABASE_PATH", str(DATA_DIR / "shareTemp.db"))).resolve()
 UPLOAD_FOLDER = Path(os.environ.get("UPLOAD_FOLDER", str(DATA_DIR / "uploads"))).resolve()
 
 MAX_FILE_SIZE_MB = 20
@@ -673,9 +673,9 @@ if __name__ == "__main__":
     ssl_context = resolve_ssl_context()
     scheme = "https" if ssl_context else "http"
     lan_ip = get_lan_ip()
-    print(f" * Sharelly local:   {scheme}://127.0.0.1:{port}")
+    print(f" * ShareTemp local:   {scheme}://127.0.0.1:{port}")
     if lan_ip:
-        print(f" * Sharelly network: {scheme}://{lan_ip}:{port}")
+        print(f" * ShareTemp network: {scheme}://{lan_ip}:{port}")
     if ssl_context == "adhoc":
         print(" * Note: Self-signed HTTPS enabled. Accept the one-time browser warning to use live camera scanning.")
     app.run(host="0.0.0.0", port=port, debug=debug, ssl_context=ssl_context)
